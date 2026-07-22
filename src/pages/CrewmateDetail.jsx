@@ -30,7 +30,7 @@ function CrewmateDetail() {
   }
 
   return (
-    <div>
+    <div className="page">
       <h2>{crewmate.name}</h2>
       <p>Role: {crewmate.role}</p>
       <p>Seniority: {crewmate.seniority}</p>

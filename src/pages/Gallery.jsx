@@ -2,6 +2,13 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../client';
 
+const ROLE_CLASS = {
+  'Product Designer': 'pd',
+  'UX Researcher': 'uxr',
+  'Design Systems Engineer': 'dse',
+  'PM': 'pm',
+};
+
 function Gallery() {
   const [crewmates, setCrewmates] = useState([]);
 
@@ -24,14 +31,14 @@ function Gallery() {
   }, []);
 
   return (
-    <div>
+    <div className="page">
       <h2>Your Crew</h2>
 
       {crewmates.length === 0 ? (
         <p>No crewmates yet. Go create one!</p>
       ) : (
         crewmates.map((crewmate) => (
-          <div key={crewmate.id} className="card">
+          <div key={crewmate.id} className={`card ${ROLE_CLASS[crewmate.role]}`}>
             <h3>{crewmate.name}</h3>
             <p>{crewmate.role} · {crewmate.seniority}</p>
             <Link to={`/crewmate/${crewmate.id}`}>View</Link>

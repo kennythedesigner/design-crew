@@ -25,7 +25,7 @@ function CreateCrewmate() {
   };
 
   return (
-    <div>
+    <div className="page">
       <h2>Create a Crewmate</h2>
 
       <input

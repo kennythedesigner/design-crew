@@ -64,9 +64,8 @@ function EditCrewmate() {
   };
 
   return (
-    <div>
+    <div className="page">
       <h2>Edit Crewmate</h2>
-
       <input
         type="text"
         placeholder="Name"
